@@ -49,7 +49,7 @@
       "destination": "/api/$1"
     },
     {
-      "source": "/((?!api/|images/|assets/|resume/|favicon|icon-|maskable-|apple-touch-icon|manifest|sw\\.js|workbox-|robots\\.txt|sitemap\\.xml|og-image).*)",
+      "source": "/((?!api/|images/|assets/|audio/|resume/|favicon|icon-|maskable-|apple-touch-icon|manifest|sw|registerSW|workbox-|robots|sitemap|og-image).*)",
       "destination": "/index.html"
     }
   ]

@@ -1,11 +1,11 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { CURATED_PROJECTS } from '../../src/data/projects';
-import { SOCIAL_LINKS } from '../../src/data/social';
+import { CURATED_PROJECTS } from '../../src/data/projects.js';
+import { SOCIAL_LINKS } from '../../src/data/social.js';
 import {
   createFallbackGitHubResponse,
   partitionCuratedAndDiscovered,
   type GitHubSyncResponse,
-} from '../../src/lib/github';
+} from '../../src/lib/github.js';
 
 const GITHUB_USERNAME = SOCIAL_LINKS.github.username;
 
