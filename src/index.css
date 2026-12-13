@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0D0D0D;
+  --color-charcoal: #171717;
+  --color-ivory: #F1E9D8;
+  --color-ash: #AAA49A;
+  --color-vermilion: #C63225;
+  --color-crimson: #8C201A;
+  --color-techblue: #528DFF;
+
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-condensed: "Oswald", "Arial Narrow", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-jp: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+}
+
+@layer base {
+  html {
+    background-color: #0D0D0D;
+    color: #F1E9D8;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #0D0D0D;
+    color: #F1E9D8;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: 0.01em;
+  }
+
+  ::selection {
+    background-color: rgba(198, 50, 37, 0.42);
+    color: #F1E9D8;
+  }
+
+  :focus-visible {
+    outline: 2px solid #C63225;
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle cinematic film grain texture (SVG data URI, compositor friendly) */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Liquid-glass translucent charcoal navigation capsule */
+.liquid-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(26, 25, 24, 0.78) 0%,
+    rgba(16, 15, 15, 0.86) 100%
+  );
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid rgba(241, 233, 216, 0.11);
+  box-shadow:
+    0 12px 38px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(241, 233, 216, 0.14);
+}
+
+/* Drifting atmospheric fog layers (transform-only GPU composited) */
+@keyframes fogDriftSlow {
+  0% {
+    transform: translate3d(-6%, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(5%, -1.5%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-6%, 0, 0) scale(1.04);
+  }
+}
+
+@keyframes fogDriftCounter {
+  0% {
+    transform: translate3d(6%, 1%, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(-5%, -1%, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(6%, 1%, 0) scale(1.06);
+  }
+}
+
+@keyframes sunBreathe {
+  0%, 100% {
+    opacity: 0.74;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.035);
+  }
+}
+
+@keyframes skillFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes audioBarPulse {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-fog-slow {
+  animation: fogDriftSlow 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-fog-counter {
+  animation: fogDriftCounter 31s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-sun-breathe {
+  animation: sunBreathe 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-skill-float {
+  animation: skillFloat 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-audio-bar {
+  animation: audioBarPulse 1.15s ease-in-out infinite;
+  transform-origin: bottom;
+  will-change: transform;
+}
+
+/* Pause environmental animations when user toggles reduced motion or OS requests it */
+[data-motion="reduced"] .animate-fog-slow,
+[data-motion="reduced"] .animate-fog-counter,
+[data-motion="reduced"] .animate-sun-breathe,
+[data-motion="reduced"] .animate-skill-float,
+[data-motion="reduced"] .animate-audio-bar,
+.paused-motion .animate-skill-float {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fog-slow,
+  .animate-fog-counter,
+  .animate-sun-breathe,
+  .animate-skill-float,
+  .animate-audio-bar {
+    animation: none !important;
+  }
+}
+
+/* Hairline editorial dividers */
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(241, 233, 216, 0.14) 0%,
+    rgba(241, 233, 216, 0.08) 65%,
+    transparent 100%
+  );
+}
+
+/* Safe-area bottom padding utility for mobile fixed nav */
+.pb-safe-nav {
+  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Blend the actual bitmap edges, including on short and narrow displays. */
+.portrait-blend {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 91%, transparent),
+              linear-gradient(to bottom, transparent, black 4%, black 93%, transparent);
+  mask-composite: intersect;
+}
+@media (min-width:768px) {
+  .portrait-blend { mask-image: linear-gradient(to right, transparent, black 12%, black 91%, transparent),
+                                linear-gradient(to bottom, transparent, black 3%); }
+  #home::after { content: ''; position: absolute; inset: auto 0 0; height: 26%; pointer-events: none; z-index: 8; background: linear-gradient(transparent, rgb(9 9 9 / .78)); }
+}
+@media (min-width:768px) and (max-width:1100px) {
+  .hero-credentials > div { padding-inline: .75rem; gap: .4rem; }
+  .hero-credentials > div:first-child { padding-left: 0; }
+  .hero-credentials span { letter-spacing: .1em; }
+}
+html { scroll-padding-top: calc(4.5rem + env(safe-area-inset-top)); }
+html[data-motion='reduced'] { scroll-behavior: auto; }
+html[data-motion='reduced'] *, html[data-motion='reduced'] *::before, html[data-motion='reduced'] *::after { transition-duration: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+header { margin-top: env(safe-area-inset-top); }
+@media (max-width: 359px) {
+  header > div { padding-inline: .65rem; gap: .25rem; }
+  header > div > a { gap: .35rem; }
+  header > div > a .font-serif { font-size: .875rem; letter-spacing: .15em; }
+  header > div > div { gap: .25rem; }
+}

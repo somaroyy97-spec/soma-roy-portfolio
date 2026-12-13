@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Soma Roy — Built With Discipline | Developer &amp; Karate Athlete</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Soma Roy — BCA student at Brainware University, software developer building practical web apps and AI automation, and International Karate Medalist."
+    />
+    <meta name="author" content="Soma Roy" />
+    <meta name="theme-color" content="#0D0D0D" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- PWA & iOS Safari App Compliance -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Soma Roy" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Soma Roy — Discipline Meets Code" />
+    <meta property="og:title" content="Soma Roy — Built With Discipline | Developer &amp; Karate Athlete" />
+    <meta
+      property="og:description"
+      content="Explore Soma Roy's portfolio: BCA student at Brainware University, software developer, and International Karate Medalist."
+    />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Soma Roy — Built With Discipline" />
+    <meta
+      name="twitter:description"
+      content="Discipline Meets Code — Software Developer, BCA Student, and International Karate Medalist."
+    />
+    <meta name="twitter:image" content="/og-image.jpg" />
+
+    <!-- Editorial Typography (Playfair Display + Oswald + Plus Jakarta Sans + Noto Serif JP) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Preload Above-the-Fold Critical Visual Assets -->
+    <link rel="preload" as="image" media="(min-width: 768px)" href="/images/hd/hero.webp" type="image/webp" />
+
+    <!-- Schema.org Structured Data (Person + Featured Software Applications) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "name": "Soma Roy",
+            "jobTitle": "Software Developer & Karate Athlete",
+            "description": "BCA student at Brainware University, software developer focused on practical web software and AI automation, and International Karate Medalist.",
+            "affiliation": {
+              "@type": "CollegeOrUniversity",
+              "name": "Brainware University"
+            },
+            "sameAs": [
+              "https://www.linkedin.com/in/soma-roy009/",
+              "https://github.com/somaroyy97-spec",
+              "https://linktr.ee/somaroyy"
+            ],
+            "award": [
+              "International Karate Medalist",
+              "1st Dan Black Belt",
+              "State Champion",
+              "District Karate Judge"
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "DOJO — The Interactive Learning Lab",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web, PWA",
+            "url": "https://dojo-interactive-learning-lab.vercel.app",
+            "author": { "@type": "Person", "name": "Soma Roy" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "KUMITE — Karate Scoreboard",
+            "applicationCategory": "SportsApplication",
+            "operatingSystem": "Web, PWA",
+            "url": "https://kumite-scoreboard.vercel.app",
+            "author": { "@type": "Person", "name": "Soma Roy" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "REVIEW DESK — Course Ledger",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web, PWA",
+            "url": "https://review-desk-neon.vercel.app",
+            "author": { "@type": "Person", "name": "Soma Roy" }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#0D0D0D] text-[#F1E9D8]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
