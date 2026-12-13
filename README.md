@@ -2,6 +2,8 @@
 
 Soma Roy — Discipline Meets Code is an interactive portfolio that connects Soma’s karate journey with her work as a Brainware University BCA student and software developer. It showcases **DOJO**, **KUMITE Scoreboard**, and **Review Desk** through project case studies and links to the live applications.
 
+**Live Demo:** [soma-roy.vercel.app](https://soma-roy.vercel.app)
+
 ---
 
 ## Previews
@@ -140,11 +142,20 @@ No environment variables are required to run or deploy the portfolio. All curate
 
 Configured via `vercel.json`:
 
+- **Production URL**: [https://soma-roy.vercel.app](https://soma-roy.vercel.app)
 - **Framework Preset**: `vite`
 - **Build Command**: `npm run build`
 - **Output Directory**: `dist`
 - **Headers**: Security headers (`X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, strict `Content-Security-Policy` allowing `https://api.github.com` and Google Fonts), 1-year immutable cache for `/images/*`, and `no-cache, no-store, must-revalidate` for `/sw.js`.
 - **Rewrites**: Preserves `/api/*` serverless routes and falls back non-asset paths to `/index.html`.
+
+Verified on the live Vercel deployment (`https://soma-roy.vercel.app`) across `1440px` desktop and `390px` mobile:
+
+- Intro loading screen, `Skip Intro`, and hard refresh render cleanly without a black screen.
+- Desktop capsule navigation, mobile bottom quick-navigation bar, and mobile drawer open and navigate across sections without horizontal overflow.
+- Project case study modal (`DOJO` and `KUMITE`) switches screenshot views and renders live/repository links.
+- `/api/github/repos` returns `200` live JSON (`source: "live"`) and `/api/resume-status` returns `200` (`{"available":false,"path":"/resume/soma-roy-cv.pdf"}`).
+- `/favicon.svg`, `/icon-192.png`, `/manifest.webmanifest`, and in-page audio stems return `200`.
 
 ---
 
